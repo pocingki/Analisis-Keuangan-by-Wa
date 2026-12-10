@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Bot Keuangan</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1f2328; background: #f6f7f9; }
+  header { background: #fff; border-bottom: 1px solid #e3e5e8; padding: 14px 24px; }
+  header a { color: inherit; text-decoration: none; font-weight: 600; }
+  main { max-width: 1040px; margin: 24px auto; padding: 0 24px; }
+  .kartu { background: #fff; border: 1px solid #e3e5e8; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eceef1; }
+  th { color: #59636e; font-weight: 600; }
+  td.angka, th.angka { text-align: right; font-variant-numeric: tabular-nums; }
+  tfoot td { font-weight: 600; }
+  input[type=text], input[type=month] { padding: 7px 9px; border: 1px solid #d0d4d9; border-radius: 6px; }
+  button { padding: 7px 14px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; }
+  .catatan { color: #59636e; font-size: 13px; }
+  form.baris { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<header><a href="/">Bot Keuangan WhatsApp &middot; Dashboard Reseller</a></header>
+<main>{% block isi %}{% endblock %}</main>
+</body>
+</html>

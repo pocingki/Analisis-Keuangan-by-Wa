@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on: [db, redis]
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file: .env
+    command: rq worker bot --with-scheduler --url ${REDIS_URL:-redis://redis:6379/0}
+    depends_on: [db, redis]
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: keuangan
+      POSTGRES_PASSWORD: keuangan
+      POSTGRES_DB: keuangan
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  dbdata:

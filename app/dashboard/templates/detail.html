@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="kartu">
+  <h2>{{ c.nama }}</h2>
+  <form method="post" action="/pelanggan/{{ c.id }}/ubah">
+    <p><label>Nama <input type="text" name="nama" value="{{ c.nama }}" required></label></p>
+    <p><label>ID spreadsheet <input type="text" name="spreadsheet_id" value="{{ c.spreadsheet_id or '' }}" size="50"></label></p>
+    <p><label>ID folder Drive <input type="text" name="drive_folder_id" value="{{ c.drive_folder_id or '' }}" size="50"></label></p>
+    <p><label><input type="checkbox" name="aktif" {% if c.aktif %}checked{% endif %}> Aktif</label></p>
+    <button type="submit">Simpan</button>
+  </form>
+</div>
+
+<div class="kartu">
+  <h2>Nomor WhatsApp terdaftar</h2>
+  <table>
+    <thead><tr><th>Nomor</th><th>Nama</th><th>Ditambahkan oleh</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for m in members %}
+      <tr>
+        <td>{{ m.nomor_wa }}</td><td>{{ m.nama or "-" }}</td><td>{{ m.ditambahkan_oleh or "-" }}</td>
+        <td>{{ "Aktif" if m.aktif else "Nonaktif" }}</td>
+        <td>
+          <form method="post" action="/nomor/{{ m.id }}/status">
+            {% if not m.aktif %}<input type="hidden" name="aktif" value="on">{% endif %}
+            <button type="submit">{{ "Nonaktifkan" if m.aktif else "Aktifkan" }}</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="catatan">Belum ada nomor.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <h3>Tambah nomor</h3>
+  <form class="baris" method="post" action="/pelanggan/{{ c.id }}/nomor">
+    <input type="text" name="nomor" placeholder="08xx atau 628xx" required>
+    <input type="text" name="nama" placeholder="Nama (opsional)">
+    <button type="submit">Tambah</button>
+  </form>
+</div>
+{% endblock %}

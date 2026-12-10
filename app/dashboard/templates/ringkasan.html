@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block isi %}
+<div class="kartu">
+  <form class="baris" method="get">
+    <label>Bulan <input type="month" name="bulan" value="{{ bulan }}"></label>
+    <button type="submit">Tampilkan</button>
+  </form>
+</div>
+
+<div class="kartu">
+  <h2>Biaya per pelanggan, {{ bulan }}</h2>
+  <table>
+    <thead>
+      <tr><th>Pelanggan</th><th>Status</th><th class="angka">Permintaan AI</th><th class="angka">Biaya AI</th>
+          <th class="angka">Balasan bot</th><th class="angka">Biaya pesan Meta</th><th class="angka">Total</th></tr>
+    </thead>
+    <tbody>
+    {% for b in baris %}
+      <tr>
+        <td><a href="/pelanggan/{{ b.client.id }}">{{ b.client.nama }}</a></td>
+        <td>{{ "Aktif" if b.client.aktif else "Nonaktif" }}</td>
+        <td class="angka">{{ b.ai_n }}</td><td class="angka">{{ b.ai_rp | rupiah }}</td>
+        <td class="angka">{{ b.meta_n }}</td><td class="angka">{{ b.meta_rp | rupiah }}</td>
+        <td class="angka">{{ b.total | rupiah }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="catatan">Belum ada pelanggan.</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Total</td><td class="angka">{{ total.ai_rp | rupiah }}</td><td></td>
+          <td class="angka">{{ total.meta_rp | rupiah }}</td><td class="angka">{{ total.total | rupiah }}</td></tr>
+    </tfoot>
+  </table>
+  <p class="catatan">Biaya pesan Meta dihitung dari jumlah balasan bot dikali tarif per pesan layanan.</p>
+</div>
+
+<div class="kartu">
+  <h2>Tambah pelanggan</h2>
+  <form class="baris" method="post" action="/pelanggan">
+    <input type="text" name="nama" placeholder="Nama pelanggan" required>
+    <input type="text" name="spreadsheet_id" placeholder="ID spreadsheet">
+    <input type="text" name="drive_folder_id" placeholder="ID folder Drive">
+    <button type="submit">Tambah</button>
+  </form>
+</div>
+{% endblock %}
